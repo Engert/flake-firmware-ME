@@ -1,4 +1,4 @@
-#include "lever_flake.dtsi"
+#include "me_flake.dtsi"
 
 &kscan0 {
     col-gpios

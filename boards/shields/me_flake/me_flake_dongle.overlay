@@ -1,0 +1,21 @@
+/*
+ * Dongle: no key matrix. It reuses the halves' physical layouts, transforms and
+ * position_map from me_flake.dtsi so key positions match exactly, and swaps the
+ * real GPIO matrix for an empty mock scanner.
+ */
+#include "me_flake.dtsi"
+
+/delete-node/ &kscan0;
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+    };
+
+    mock_kscan: kscan_mock {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
